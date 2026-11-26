@@ -21,9 +21,18 @@ return {
           args = {
             "-E",
             "-c",
-            "import sys, c_formatter_42.run as r\n"
+            "import sys, re, c_formatter_42.run as r\n"
               .. "r.parenthesize_return = lambda content: content\n"
-              .. "print(r.run_all(sys.stdin.read()), end='')",
+              -- t_xxx p = {...}; stays on one line (otherwise it gets split
+              -- into `t_xxx p;` + `p = {...};`, which doesn't compile)
+              .. "keep = []\n"
+              .. "def mask(m):\n"
+              .. "    keep.append(m.group(2))\n"
+              .. "    return m.group(1) + '__KEEP42_%d__;' % (len(keep) - 1)\n"
+              .. "src = re.sub(r'^(\\s*t_\\w+\\s+\\**\\w+)\\s*=\\s*(\\{[^;\\n]*\\})\\s*;', mask, sys.stdin.read(), flags=re.M)\n"
+              .. "out = r.run_all(src)\n"
+              .. "out = re.sub(r'__KEEP42_(\\d+)__', lambda m: ' = ' + keep[int(m.group(1))], out)\n"
+              .. "print(out, end='')",
           },
           stdin = true,
         },
