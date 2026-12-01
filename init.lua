@@ -7,6 +7,7 @@
 --   lua/config/terminal.lua   <leader>tt / <leader>to
 --   lua/config/compile.lua    <leader>gcc / <leader>gca (C)
 --   lua/config/fond.lua       fond d'écran derrière nvim (kitty)
+--   lua/config/sync42.lua     :w dans ~/42 → envoyé tout de suite sur GitHub
 
 require("config.options")
 require("config.lazy")
@@ -17,3 +18,4 @@ require("config.terminal")
 require("config.compile")
 require("config.indent")
 require("config.fond")
+require("config.sync42")
