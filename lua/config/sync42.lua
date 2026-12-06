@@ -6,6 +6,8 @@
 --    si GitHub ne repond pas, un message previent.
 -- 2. Apres chaque :w : sync42 envoie tout de suite le fichier sur GitHub, sans
 --    attendre la synchro automatique (toutes les 5 min).
+-- 3. Toutes les 3 s : les fichiers ouverts pas modifies sont recharges s'ils ont
+--    change sur le disque (nvim reste ouvert pendant que tu es sur l'autre poste).
 local script = vim.fn.expand("~/42/utilitaires/sync42/sync42.sh")
 local dossiers = { vim.fn.expand("~/42/"), vim.fn.expand("~/.config/nvim/") }
 local groupe = vim.api.nvim_create_augroup("sync42", { clear = true })
@@ -42,6 +44,25 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
     if vim.fn.getcmdwintype() == "" then vim.cmd("silent! checktime") end
   end,
 })
+
+-- nvim reste ouvert sur ce poste pendant que tu travailles sur l'autre (PC de la
+-- maison allume) : les evenements du dessus n'arrivent que si tu reviens dans la
+-- fenetre. Toutes les 3 s, les fichiers ouverts que tu n'as PAS modifies sont
+-- recharges s'ils ont change sur le disque : en revenant, tu vois deja la suite.
+-- (Seulement en mode normal : jamais pendant que tu tapes.)
+if not vim.g.sync42_minuteur then
+  vim.g.sync42_minuteur = true
+  local minuteur = (vim.uv or vim.loop).new_timer()
+  minuteur:start(3000, 3000, vim.schedule_wrap(function()
+    if vim.api.nvim_get_mode().mode ~= "n" or vim.fn.getcmdwintype() ~= "" then return end
+    for _, b in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.api.nvim_buf_is_loaded(b) and vim.bo[b].buftype == ""
+          and not vim.bo[b].modified and vim.api.nvim_buf_get_name(b) ~= "" then
+        vim.cmd("silent! checktime " .. b)
+      end
+    end
+  end))
+end
 
 vim.api.nvim_create_autocmd("BufReadPost", {
   group = groupe,
