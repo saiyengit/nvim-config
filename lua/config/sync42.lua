@@ -51,9 +51,11 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     local depot = mon_depot(fichier)
     if not depot then return end
     local debut = os.time()
-    -- GitHub a repondu = le fetch de sync42 a remis FETCH_HEAD a jour apres debut
+    -- GitHub a repondu = le fetch de sync42 a reecrit FETCH_HEAD apres debut, et pas
+    -- vide (un fetch rate le laisse vide)
     local function joint()
-      return vim.fn.getftime(depot .. "/.git/FETCH_HEAD") >= debut
+      local f = depot .. "/.git/FETCH_HEAD"
+      return vim.fn.getftime(f) >= debut and vim.fn.getfsize(f) > 0
     end
     local function verifier(derniere_fois)
       vim.cmd("silent! checktime")
