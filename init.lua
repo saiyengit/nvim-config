@@ -8,6 +8,7 @@
 --   lua/config/compile.lua    <leader>gcc / <leader>gca (C)
 --   lua/config/fond.lua       fond d'écran derrière nvim (kitty)
 --   lua/config/sync42.lua     :w dans ~/42 → envoyé tout de suite sur GitHub
+--   lua/config/astuces.lua   .txt : ligne « but : » en gras jaune
 
 require("config.options")
 require("config.lazy")
@@ -19,3 +20,4 @@ require("config.compile")
 require("config.indent")
 require("config.fond")
 require("config.sync42")
+require("config.astuces")
