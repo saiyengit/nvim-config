@@ -12,6 +12,13 @@ vim.api.nvim_create_autocmd("FileType", {
     bo.softtabstop = 0
     bo.autoindent = false
     bo.smartindent = false
+    -- python : flake8 refuse les vraies tabulations -> Tab = 4 espaces
+    if bo.filetype == "python" then
+      bo.expandtab = true
+      bo.tabstop = 4
+      bo.shiftwidth = 4
+      bo.softtabstop = 4
+    end
     if bo.filetype == "c" or bo.filetype == "cpp" then
       bo.indentexpr = ""
       bo.cindent = true

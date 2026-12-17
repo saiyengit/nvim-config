@@ -9,6 +9,7 @@
 --   lua/config/fond.lua       fond d'écran derrière nvim (kitty)
 --   lua/config/sync42.lua     :w dans ~/42 → envoyé tout de suite sur GitHub
 --   lua/config/astuces.lua   .txt : ligne « but : » en gras jaune
+--   lua/config/flake8.lua    .py : flake8 à chaque :w, erreurs affichées
 
 require("config.options")
 require("config.lazy")
@@ -21,3 +22,4 @@ require("config.indent")
 require("config.fond")
 require("config.sync42")
 require("config.astuces")
+require("config.flake8")
