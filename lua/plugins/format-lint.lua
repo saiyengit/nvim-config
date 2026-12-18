@@ -7,6 +7,9 @@ return {
     opts = {
       formatters_by_ft = {
         c = { "c_formatter_42" },
+        -- python : autopep8 corrige au :w ce que flake8 signale (espaces,
+        -- lignes vides, tabs...) ; installe par sync42 (~/.local/bin)
+        python = { "autopep8" },
       },
       formatters = {
         -- 42 norm formatter: `pipx install c-formatter-42`

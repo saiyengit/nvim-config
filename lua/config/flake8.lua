@@ -1,6 +1,7 @@
 -- .py : flake8 a l'ouverture et a chaque :w ; ses erreurs s'affichent dans
--- nvim sur la bonne ligne (comme celles de clangd). Affichage seulement :
--- rien n'est corrige tout seul. flake8 est installe par sync42 (~/.local/bin).
+-- nvim sur la bonne ligne (comme celles de clangd). Le style est deja corrige
+-- au :w par autopep8 (format-lint.lua) : ne restent que les fautes qu'il ne
+-- sait pas corriger (variable jamais utilisee...). flake8 : installe par sync42.
 local ns = vim.api.nvim_create_namespace("flake8")
 
 local function lance(buf)
