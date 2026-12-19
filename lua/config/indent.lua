@@ -18,6 +18,8 @@ vim.api.nvim_create_autocmd("FileType", {
       bo.tabstop = 4
       bo.shiftwidth = 4
       bo.softtabstop = 4
+      -- Entree garde l'alignement de la ligne du dessus (+4 apres un ":")
+      bo.autoindent = true
     end
     if bo.filetype == "c" or bo.filetype == "cpp" then
       bo.indentexpr = ""
