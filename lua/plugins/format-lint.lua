@@ -12,8 +12,10 @@ return {
         python = { "autopep8" },
       },
       formatters = {
-        -- E112/E113 ignores : sur un code avec une faute de syntaxe, autopep8
-        -- decalerait des lignes vers la gauche (les autres = son defaut)
+        -- « autopep8 » = NOTRE version prudente, ~/42/utilitaires/py42/autopep8
+        -- (lien pose par sync42) : le :w ne deplace aucune ligne, et ne touche
+        -- a rien si le code a une faute de syntaxe. Elle ignore ces options, qui
+        -- ne servent que sur un poste ou le lien n'est pas encore pose.
         autopep8 = {
           prepend_args = { "--ignore=E226,E24,W50,W690,E112,E113" },
         },
