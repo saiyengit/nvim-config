@@ -12,6 +12,11 @@ return {
         python = { "autopep8" },
       },
       formatters = {
+        -- E112/E113 ignores : sur un code avec une faute de syntaxe, autopep8
+        -- decalerait des lignes vers la gauche (les autres = son defaut)
+        autopep8 = {
+          prepend_args = { "--ignore=E226,E24,W50,W690,E112,E113" },
+        },
         -- 42 norm formatter: `pipx install c-formatter-42`
         -- run with its own python, minus the parenthesize_return step:
         -- no automatic ( ) around return values, everything else unchanged
